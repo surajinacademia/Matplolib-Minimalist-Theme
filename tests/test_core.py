@@ -72,6 +72,33 @@ def test_get_cmap():
     assert isinstance(mini_r, LinearSegmentedColormap)
 
 
+@pytest.mark.parametrize("style", minimalist.AVAILABLE_STYLES)
+def test_fishualize_cycle_is_opt_in(style):
+    minimalist.use_style(style)
+    original = plt.rcParams["axes.prop_cycle"]
+    expected = ["#21355D", "#D65638", "#009690", "#725475", "#E27B0C", "#30618C"]
+    assert minimalist.fishualize() == expected
+    _, ax = plt.subplots()
+    lines = ax.plot(np.zeros((2, 7)))
+    assert [line.get_color() for line in lines] == expected + expected[:1]
+    assert plt.rcParams["axes.facecolor"] == style
+    assert plt.rcParams["image.cmap"] == "pride"
+    assert minimalist.get_cmap("qualitative") == minimalist.BASE_COLORS
+
+    minimalist.use_style(style)
+    assert plt.rcParams["axes.prop_cycle"] == original
+
+
+def test_fishualize_can_target_one_axes():
+    original = plt.rcParams["axes.prop_cycle"]
+    _, (left, right) = plt.subplots(1, 2)
+    previous = left.plot([0, 1])[0]
+    colors = minimalist.fishualize(ax=left)
+    assert left.plot([0, 1])[0].get_color() == colors[0]
+    assert right.plot([0, 1])[0].get_color() == previous.get_color()
+    assert plt.rcParams["axes.prop_cycle"] == original
+
+
 def test_pride_colormap_has_deterministic_fallback(monkeypatch):
     monkeypatch.setattr(minimalist, "sc", None)
 

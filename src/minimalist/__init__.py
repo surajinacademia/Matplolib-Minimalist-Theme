@@ -120,6 +120,25 @@ def use_style(style_name="white"):
     enable_errorbar_marker_gap()
 
 
+def fishualize(ax=None):
+    """Apply a six-color cycle and return its hex colors.
+
+    Call after use_style() and before creating axes to set the cycle for new
+    plots. Pass an existing Axes to change only its subsequent plots. Calling
+    use_style() again restores the selected style's cycle for new axes.
+
+    The colors combine swatches from Hypsoblennius invemar, Scarus zelindae
+    and Balistapus undulatus in Schiettekatte, Brandl and Casey's fishualize.
+    https://github.com/nschiett/fishualize/blob/master/data/fishcolors.csv
+    """
+    colors = ["#21355D", "#D65638", "#009690", "#725475", "#E27B0C", "#30618C"]
+    if ax is None:
+        mpl.rcParams["axes.prop_cycle"] = mpl.cycler(color=colors)
+    else:
+        ax.set_prop_cycle(color=colors)
+    return colors
+
+
 def enable_errorbar_marker_gap(default=True):
     """
     Make Matplotlib error bars stop behind hollow markers by default.
@@ -458,6 +477,7 @@ __all__ = [
     "color_legend_text",
     "enable_errorbar_marker_gap",
     "figsize",
+    "fishualize",
     "get_cmap",
     "remove_all_clipping",
     "use_style",

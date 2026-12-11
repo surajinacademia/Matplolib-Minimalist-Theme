@@ -88,6 +88,19 @@ sequential_cmap = minimalist.get_cmap('sequential')  # 'inferno'
 colors = minimalist.get_cmap('qualitative')  # List of HEX colors
 ```
 
+### Optional fishualize colors
+
+Use six colors from [fishualize](https://github.com/nschiett/fishualize/#the-color-scales) with either background. The function returns the six hex codes and leaves heatmaps unchanged.
+
+```python
+minimalist.use_style("white")
+colors = minimalist.fishualize()  # Set the cycle before creating axes
+fig, ax = plt.subplots()
+ax.plot([0, 1], [0, 1])
+```
+
+For an existing plot, call `minimalist.fishualize(ax=ax)` to set the cycle for new series on those axes only. Calling `minimalist.use_style()` restores the default cycle for new axes.
+
 ### 📏 Figure Sizing
 Based on standard LaTeX article text width (510pt = 7.06 inches).
 By default, `figsize()` returns a **square** plot.
